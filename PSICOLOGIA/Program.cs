@@ -2,6 +2,17 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
 
+// Sesión en memoria — suficiente para el login "front-mock". Al integrar M01
+// real, evaluar si conviene migrar a cookie authentication (AddAuthentication
+// + AddCookie) en vez de Session simple.
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromHours(4);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
+
 var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())
@@ -14,18 +25,21 @@ app.UseHttpsRedirection();
 app.UseStaticFiles(); // sirve wwwroot/css, wwwroot/js, wwwroot/mock-data
 
 app.UseRouting();
+app.UseSession();
 app.UseAuthorization();
 
 app.MapControllers(); // habilita el ruteo por atributos, ej. [Route("Dashboards/CoordinadorAcademico")]
 
-// Ruta convencional de respaldo para controllers que NO usen [Route] por atributo.
+// Ruta convencional de respaldo para controllers que NO usen [Route] por atributo
+// (así llega tráfico a /Account/Login, /Account/Logout, etc.)
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=CoordinadorAcademico}/{action=Index}/{id?}");
+    pattern: "{controller=Account}/{action=Login}/{id?}");
 
-// Mientras no exista login (Módulo M01), la raíz del sitio redirige directo
-// al dashboard de Coordinador Académico (que sí usa ruteo por atributos).
-// Ajustar cuando M01 esté integrado para que la raíz sea la pantalla de login.
-app.MapGet("/", () => Results.Redirect("/Dashboards/CoordinadorAcademico"));
+// La raíz del sitio ahora abre el login. Los dashboards de rol siguen siendo
+// accesibles directo por URL sin sesión (para que el equipo pueda seguir
+// probando cada tablero sin loguearse en cada refresh) — esa protección real
+// llega hasta que integren el Módulo M01 completo con permisos por rol.
+app.MapGet("/", () => Results.Redirect("/Account/Login"));
 
 app.Run();

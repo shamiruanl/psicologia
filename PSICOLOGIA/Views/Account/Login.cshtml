@@ -1,0 +1,64 @@
+@model PortalPropedeutica.Models.ViewModels.LoginViewModel
+@{
+    Layout = "_AuthLayout";
+    ViewBag.Title = "Iniciar sesión";
+}
+
+<div class="auth-shell">
+    <div class="auth-brand">
+        <div class="auth-brand__top">
+            <div class="auth-brand__mark">FC</div>
+            <div class="auth-brand__top-text">
+                <strong>FCFM · UANL</strong>
+                <span>Facultad de Ciencias Físico Matemáticas</span>
+            </div>
+        </div>
+
+        <div class="auth-brand__body">
+            <h1>Sistema de Gestión de Estudiantes y Propedéutica</h1>
+            <p>Administración de entrevistas, asignación a centros, seguimiento académico e incidencias para el programa de Psicología.</p>
+        </div>
+
+        <div class="auth-brand__footer">
+            © 2026 Facultad de Ciencias Físico Matemáticas — UANL
+        </div>
+    </div>
+
+    <div class="auth-form-side">
+        <div class="auth-card">
+            <div class="auth-card__header">
+                <h2>Inicia sesión</h2>
+                <p>Ingresa con tu cuenta institucional para continuar.</p>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="auth-alert">@Model.ErrorMessage</div>
+            }
+
+            <form asp-controller="Account" asp-action="Login" method="post" novalidate>
+                <input type="hidden" asp-for="ReturnUrl" />
+
+                <div class="form-field">
+                    <label asp-for="Usuario">Usuario</label>
+                    <input asp-for="Usuario" autocomplete="username" autofocus placeholder="ej. coordinador.academico" />
+                    <span asp-validation-for="Usuario" class="field-validation-error"></span>
+                </div>
+
+                <div class="form-field">
+                    <label asp-for="Password">Contraseña</label>
+                    <input asp-for="Password" type="password" autocomplete="current-password" placeholder="••••••••" />
+                    <span asp-validation-for="Password" class="field-validation-error"></span>
+                </div>
+
+                <button type="submit" class="btn btn--primary auth-submit">Entrar</button>
+            </form>
+
+            <div class="auth-demo-hint">
+                <strong>Fase actual — login simulado (sin backend).</strong>
+                Usuario: cualquiera de <code>coordinador.academico</code>, <code>supervisor</code>, <code>alumno</code>, etc.
+                Contraseña: <code>demo123</code> para todos. Ver <code>wwwroot/mock-data/usuarios.json</code>.
+            </div>
+        </div>
+    </div>
+</div>

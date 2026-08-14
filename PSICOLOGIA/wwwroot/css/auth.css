@@ -1,0 +1,162 @@
+/* ==========================================================================
+   auth.css — pantalla de login (split-screen). No se usa en ningún otro
+   dashboard; vive aparte de components.css porque su layout es de página
+   completa, no de contenido dentro del app-shell.
+   ========================================================================== */
+
+.auth-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+}
+
+.auth-brand {
+  background: var(--color-navy-900);
+  color: var(--color-text-inverse);
+  padding: var(--space-7);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Textura sutil de puntos — el único lugar donde nos permitimos un detalle
+   decorativo, porque es la "portada" del sistema, no un panel de trabajo. */
+.auth-brand::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(199, 154, 46, 0.16) 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.auth-brand__top { position: relative; display: flex; align-items: center; gap: var(--space-2); }
+
+.auth-brand__mark {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--color-gold-500);
+  color: var(--color-navy-900);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.auth-brand__top-text { font-family: var(--font-display); font-size: var(--text-sm); line-height: 1.3; }
+.auth-brand__top-text strong { display: block; font-size: var(--text-base); }
+.auth-brand__top-text span { color: #9AA5C0; }
+
+.auth-brand__body { position: relative; max-width: 420px; }
+
+.auth-brand__body h1 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 0 0 var(--space-3);
+}
+
+.auth-brand__body p {
+  color: #C7CEE0;
+  font-size: var(--text-base);
+  margin: 0;
+}
+
+.auth-brand__footer {
+  position: relative;
+  font-size: var(--text-xs);
+  color: #7C87A8;
+}
+
+.auth-form-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  background: var(--color-surface);
+}
+
+.auth-card { width: 100%; max-width: 360px; }
+
+.auth-card__header { margin-bottom: var(--space-5); }
+
+.auth-card__header h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  margin: 0 0 var(--space-1);
+}
+
+.auth-card__header p {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  margin: 0;
+}
+
+.form-field { margin-bottom: var(--space-4); }
+
+.form-field label {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+}
+
+.form-field input {
+  width: 100%;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+}
+
+.form-field input:focus {
+  outline: none;
+  border-color: var(--color-navy-500);
+  box-shadow: 0 0 0 3px rgba(44, 69, 118, 0.15);
+}
+
+.form-field .field-validation-error {
+  display: block;
+  color: var(--color-status-danger);
+  font-size: var(--text-xs);
+  margin-top: var(--space-1);
+}
+
+.auth-alert {
+  background: var(--color-status-danger-bg);
+  color: var(--color-status-danger);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-4);
+}
+
+.auth-submit {
+  width: 100%;
+  justify-content: center;
+  padding: var(--space-3);
+  font-size: var(--text-base);
+}
+
+.auth-demo-hint {
+  margin-top: var(--space-5);
+  padding: var(--space-3);
+  background: var(--color-surface-muted);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.auth-demo-hint strong { color: var(--color-text); }
+
+@media (max-width: 860px) {
+  .auth-shell { grid-template-columns: 1fr; }
+  .auth-brand { display: none; }
+}

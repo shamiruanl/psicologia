@@ -1,4 +1,4 @@
-  ==========================================================================
+@* ==========================================================================
    _Layout.cshtml
    Layout maestro para todos los dashboards de rol. Cada Controller pasa
    ViewBag.Title, ViewBag.Subtitle y ViewBag.CurrentRole ("CoordinadorAcademico",
@@ -8,8 +8,16 @@
    reales (Módulo M01) mientras ese módulo no está conectado a backend.
    Al integrar M01, este bloque se reemplaza por el rol real de la sesión.
    ========================================================================== */
+*@
+
 @{
     var currentRole = ViewBag.CurrentRole as string ?? "CoordinadorAcademico";
+    var sesionNombre = Context.Session.GetString("NombreCompleto");
+    var sesionRolLabel = Context.Session.GetString("RolLabel");
+    var nombreMostrado = sesionNombre ?? "Modo prueba (sin sesión)";
+    var iniciales = sesionNombre != null
+        ? string.Concat(sesionNombre.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(p => p[0]))
+        : "?";
 }
 <!DOCTYPE html>
 <html lang="es">
@@ -85,8 +93,22 @@
                     }
                 </div>
                 <div class="topbar__user">
-                    <span>Catherine</span>
-                    <div class="topbar__user-avatar">CT</div>
+                    @if (sesionRolLabel != null)
+                    {
+                        <span style="color: var(--color-text-muted); font-size: var(--text-xs);">@sesionRolLabel</span>
+                    }
+                    <span>@nombreMostrado</span>
+                    <div class="topbar__user-avatar">@iniciales</div>
+                    @if (sesionNombre != null)
+                    {
+                        <form asp-controller="Account" asp-action="Logout" method="post" style="margin:0;">
+                            <button type="submit" class="btn btn--ghost" style="padding: 4px 10px;">Salir</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a class="btn btn--ghost" style="padding: 4px 10px;" href="/Account/Login">Iniciar sesión</a>
+                    }
                 </div>
             </header>
 

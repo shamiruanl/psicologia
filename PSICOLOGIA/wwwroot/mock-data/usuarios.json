@@ -1,0 +1,12 @@
+[
+  { "usuario": "coordinador.academico", "password": "demo123", "nombreCompleto": "Catherine Salinas", "rol": "CoordinadorAcademico", "rolLabel": "Coordinador Académico" },
+  { "usuario": "supervisor", "password": "demo123", "nombreCompleto": "Ana Torres", "rol": "Supervisor", "rolLabel": "Supervisor" },
+  { "usuario": "maestro", "password": "demo123", "nombreCompleto": "Luis Reyes", "rol": "Maestro", "rolLabel": "Maestro" },
+  { "usuario": "alumno", "password": "demo123", "nombreCompleto": "Diana Gómez", "rol": "Alumno", "rolLabel": "Alumno" },
+  { "usuario": "centro", "password": "demo123", "nombreCompleto": "Centro Norte", "rol": "Centro", "rolLabel": "Centro" },
+  { "usuario": "propedeutica", "password": "demo123", "nombreCompleto": "Karina Elizondo", "rol": "CoordinacionPropedeutica", "rolLabel": "Coordinación Propedéutica" },
+  { "usuario": "jefatura", "password": "demo123", "nombreCompleto": "Mily Garza", "rol": "JefaturaCarrera", "rolLabel": "Jefatura de Carrera" },
+  { "usuario": "coord.centros", "password": "demo123", "nombreCompleto": "Crista Longoria", "rol": "CoordinacionCentros", "rolLabel": "Coordinación de Centros" },
+  { "usuario": "subdirector", "password": "demo123", "nombreCompleto": "Subdirector Académico", "rol": "Subdirector", "rolLabel": "Subdirector" },
+  { "usuario": "director", "password": "demo123", "nombreCompleto": "Director FCFM", "rol": "Director", "rolLabel": "Director" }
+]
