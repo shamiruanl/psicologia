@@ -1,0 +1,42 @@
+{
+  "kpis": [
+    { "label": "Alumnos activos", "value": "482", "trend": "+12 esta semana", "status": "ok" },
+    { "label": "Supervisores activos", "value": "36", "trend": "2 pendientes de asignar", "status": "warning" },
+    { "label": "Incidencias abiertas", "value": "7", "trend": "3 sin asignar a supervisor", "status": "danger" },
+    { "label": "Programas vigentes", "value": "14", "trend": "Sin cambios", "status": "neutral" }
+  ],
+  "supervisores": [
+    { "nombre": "Ana Torres", "programa": "Psicología Clínica", "alumnosAsignados": 8, "estatus": "Activo" },
+    { "nombre": "Luis Reyes", "programa": "Psicología Educativa", "alumnosAsignados": 6, "estatus": "Activo" },
+    { "nombre": "Marcela Ibarra", "programa": "Psicología Organizacional", "alumnosAsignados": 0, "estatus": "Bloqueado" },
+    { "nombre": "Jorge Villanueva", "programa": "Psicología Clínica", "alumnosAsignados": 9, "estatus": "Activo" }
+  ],
+  "programas": [
+    { "nombre": "Psicología Clínica", "cupoTotal": 60, "cupoDisponible": 12, "estatus": "Vigente" },
+    { "nombre": "Psicología Educativa", "cupoTotal": 40, "cupoDisponible": 5, "estatus": "Vigente" },
+    { "nombre": "Psicología Organizacional", "cupoTotal": 30, "cupoDisponible": 0, "estatus": "Cupo lleno" }
+  ],
+  "alumnos": [
+    { "matricula": "1856421", "nombre": "Diana Gómez", "programa": "Psicología Clínica", "centro": "Centro Norte", "estatus": "Activo" },
+    { "matricula": "1874402", "nombre": "Ricardo Peña", "programa": "Psicología Educativa", "centro": "Sin asignar", "estatus": "Cambio de centro solicitado" },
+    { "matricula": "1861190", "nombre": "Sofía Cantú", "programa": "Psicología Clínica", "centro": "Centro Sur", "estatus": "Bloqueado" }
+  ],
+  "evaluacionesCentro": [
+    { "centro": "Centro Norte", "convenio": "Vigente", "ultimaEvaluacion": "2026-06-10", "estatus": "Aceptado" },
+    { "centro": "Centro Sur", "convenio": "Vigente", "ultimaEvaluacion": "2026-05-22", "estatus": "En proceso" },
+    { "centro": "Centro Poniente", "convenio": "Por renovar", "ultimaEvaluacion": "2026-03-01", "estatus": "Rechazado" }
+  ],
+  "incidencias": [
+    { "folio": "INC-0231", "alumno": "Ricardo Peña", "tipo": "Cambio de centro", "supervisor": "Sin asignar", "estatus": "Pendiente" },
+    { "folio": "INC-0229", "alumno": "Sofía Cantú", "tipo": "Bloqueo por documentación", "supervisor": "Jorge Villanueva", "estatus": "En proceso" },
+    { "folio": "INC-0225", "alumno": "Diana Gómez", "tipo": "Ausencia injustificada", "supervisor": "Ana Torres", "estatus": "Resuelta" }
+  ],
+  "cursoInduccion": [
+    { "grupo": "Inducción Ago-2026 A", "alumnosInscritos": 22, "fechaInicio": "2026-08-18", "estatus": "Próximo" },
+    { "grupo": "Inducción Ago-2026 B", "alumnosInscritos": 19, "fechaInicio": "2026-08-04", "estatus": "En curso" }
+  ],
+  "avisos": [
+    { "titulo": "Actualización de fechas de entrevista", "fecha": "2026-08-10", "alcance": "Todos los supervisores" },
+    { "titulo": "Cierre de convenio Centro Poniente", "fecha": "2026-08-05", "alcance": "Coordinación Académica" }
+  ]
+}

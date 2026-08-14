@@ -1,0 +1,8 @@
+@*
+    _StatusBadge.cshtml — badge de estatus consistente en toda la app.
+    Estatus válidos (según el diagrama de proceso): ok, warning, danger, neutral.
+    Uso: @await Html.PartialAsync("_StatusBadge", new StatusBadgeViewModel { Text = "Aceptado", Status = "ok" })
+*@
+@model PortalPropedeutica.Models.ViewModels.StatusBadgeViewModel
+
+<span class="badge badge--@Model.Status">@Model.Text</span>

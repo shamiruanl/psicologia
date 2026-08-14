@@ -1,0 +1,63 @@
+/* ==========================================================================
+   DESIGN TOKENS — Sistema de Gestión de Estudiantes y Propedéutica
+   Paleta institucional (azul marino + oro), tipografía y escalas base.
+   Todos los dashboards de rol consumen estas variables — no hardcodear
+   colores ni tamaños directamente en las vistas.
+   ========================================================================== */
+
+:root {
+  /* -- Color: institucional -- */
+  --color-navy-900: #0F1A30;   /* fondo de sidebar, texto de máximo contraste */
+  --color-navy-700: #1D3059;   /* hover de sidebar, encabezados de sección */
+  --color-navy-500: #2C4576;   /* acentos secundarios, iconografía */
+  --color-gold-500: #C79A2E;   /* acento de marca — usar con moderación (signature) */
+  --color-gold-100: #F5EAD2;   /* fondo suave para resaltar el acento */
+
+  /* -- Color: superficie y texto -- */
+  --color-bg: #F3F4F7;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F8F9FB;
+  --color-border: #E2E5EC;
+  --color-text: #1A2033;
+  --color-text-muted: #667085;
+  --color-text-inverse: #F5F6FA;
+
+  /* -- Color: estatus / semáforo (usado en riel de estatus y badges) -- */
+  --color-status-ok: #1C8A52;
+  --color-status-ok-bg: #E5F5EC;
+  --color-status-warning: #C77A11;
+  --color-status-warning-bg: #FBEEDB;
+  --color-status-danger: #C4341F;
+  --color-status-danger-bg: #FBE7E3;
+  --color-status-neutral: #5B6478;
+  --color-status-neutral-bg: #EAEBEF;
+
+  /* -- Tipografía -- */
+  --font-display: "Space Grotesk", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+
+  /* -- Espaciado -- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* -- Radios y sombras (discretos — esto es un panel de trabajo, no marketing) -- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --shadow-card: 0 1px 2px rgba(15, 26, 48, 0.06), 0 1px 8px rgba(15, 26, 48, 0.04);
+
+  /* -- Layout -- */
+  --sidebar-width: 264px;
+  --header-height: 64px;
+}

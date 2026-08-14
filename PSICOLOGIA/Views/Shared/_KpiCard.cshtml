@@ -1,0 +1,18 @@
+@*
+    _KpiCard.cshtml — tarjeta de indicador para el resumen superior de cualquier dashboard.
+    Uso:
+    @await Html.PartialAsync("_KpiCard", new KpiCardViewModel {
+        Label = "Alumnos activos", Value = "482", Trend = "+12 esta semana", Status = "ok"
+    })
+*@
+@* Ajusta el namespace al de tu proyecto real (ej. PortalPropedeutica.Models.ViewModels) *@
+@model PortalPropedeutica.Models.ViewModels.KpiCardViewModel
+
+<div class="kpi-card" data-status="@Model.Status">
+    <div class="kpi-card__label">@Model.Label</div>
+    <div class="kpi-card__value">@Model.Value</div>
+    @if (!string.IsNullOrEmpty(Model.Trend))
+    {
+        <div class="kpi-card__trend">@Model.Trend</div>
+    }
+</div>

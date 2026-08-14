@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>PortalPropedeutica</RootNamespace>
+  </PropertyGroup>
+
+  <!--
+    Cuando conecten MySQL, aquí se agregan los paquetes de acceso a datos, por ejemplo:
+    <ItemGroup>
+      <PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="8.0.0" />
+      <PackageReference Include="Dapper" Version="2.1.35" />
+      <PackageReference Include="MySqlConnector" Version="2.3.5" />
+    </ItemGroup>
+    Por ahora no se necesita ningún paquete externo — todo corre con el SDK base.
+  -->
+
+</Project>

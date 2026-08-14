@@ -1,0 +1,199 @@
+/* ==========================================================================
+   LAYOUT BASE — sidebar + header + contenedor de contenido
+   Compartido por _Layout.cshtml para todos los dashboards de rol.
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.5;
+}
+
+a { color: inherit; }
+
+.app-shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  min-height: 100vh;
+}
+
+/* -------- Sidebar -------- */
+.sidebar {
+  background: var(--color-navy-900);
+  color: var(--color-text-inverse);
+  padding: var(--space-5) var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-2);
+}
+
+.sidebar__brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--color-gold-500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-navy-900);
+  font-size: var(--text-sm);
+  flex-shrink: 0;
+}
+
+.sidebar__brand-text {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  line-height: 1.25;
+}
+
+.sidebar__brand-text strong { display: block; font-size: var(--text-base); }
+.sidebar__brand-text span { color: #9AA5C0; }
+
+.sidebar__role-switcher {
+  padding: var(--space-2);
+  background: rgba(255,255,255,0.06);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+}
+
+.sidebar__role-switcher label {
+  display: block;
+  color: #9AA5C0;
+  margin-bottom: var(--space-1);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sidebar__role-switcher select {
+  width: 100%;
+  background: var(--color-navy-700);
+  color: var(--color-text-inverse);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+}
+
+.sidebar__nav { display: flex; flex-direction: column; gap: var(--space-1); flex: 1; }
+
+.sidebar__nav-group-label {
+  font-size: var(--text-xs);
+  color: #7C87A8;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: var(--space-3) var(--space-2) var(--space-1);
+}
+
+.sidebar__nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  color: #C7CEE0;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+}
+
+.sidebar__nav-item:hover { background: var(--color-navy-700); color: #fff; }
+
+.sidebar__nav-item.is-active {
+  background: var(--color-navy-700);
+  color: #fff;
+  box-shadow: inset 3px 0 0 var(--color-gold-500);
+}
+
+.sidebar__nav-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+/* -------- Header -------- */
+.topbar {
+  height: var(--header-height);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-5);
+}
+
+.topbar__title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.topbar__subtitle {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.topbar__user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.topbar__user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-navy-500);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+}
+
+/* -------- Content -------- */
+.content {
+  padding: var(--space-5);
+  max-width: 1360px;
+}
+
+.content__header {
+  margin-bottom: var(--space-5);
+}
+
+.content__header h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  margin: 0 0 var(--space-1);
+}
+
+.content__header p {
+  color: var(--color-text-muted);
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 960px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .sidebar { display: none; } /* la semana 1 define el patrón responsive completo (drawer) */
+}

@@ -1,0 +1,102 @@
+@* ==========================================================================
+   _Layout.cshtml
+   Layout maestro para todos los dashboards de rol. Cada Controller pasa
+   ViewBag.Title, ViewBag.Subtitle y ViewBag.CurrentRole ("CoordinadorAcademico",
+   "Supervisor", "Alumno", etc.) para que el sidebar resalte el ítem activo.
+
+   El <select> de "Simular rol" es TEMPORAL — sustituye al login/permisos
+   reales (Módulo M01) mientras ese módulo no está conectado a backend.
+   Al integrar M01, este bloque se reemplaza por el rol real de la sesión.
+   ========================================================================== */
+@{
+    var currentRole = ViewBag.CurrentRole as string ?? "CoordinadorAcademico";
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title — Sistema de Gestión de Estudiantes y Propedéutica</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="~/css/tokens.css" />
+    <link rel="stylesheet" href="~/css/layout.css" />
+    <link rel="stylesheet" href="~/css/components.css" />
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="sidebar__brand">
+                <div class="sidebar__brand-mark">FC</div>
+                <div class="sidebar__brand-text">
+                    <strong>FCFM · UANL</strong>
+                    <span>Estudiantes y Propedéutica</span>
+                </div>
+            </div>
+
+            <div class="sidebar__role-switcher">
+                <label for="roleSwitcher">Simular rol (temporal — sin login)</label>
+                <select id="roleSwitcher" onchange="window.location.href = '/Dashboards/' + this.value">
+                    <option value="CoordinadorAcademico" selected="@(currentRole == "CoordinadorAcademico")">Coordinador Académico</option>
+                    <option value="Supervisor" selected="@(currentRole == "Supervisor")">Supervisor</option>
+                    <option value="Maestro" selected="@(currentRole == "Maestro")">Maestro</option>
+                    <option value="Alumno" selected="@(currentRole == "Alumno")">Alumno</option>
+                    <option value="Centro" selected="@(currentRole == "Centro")">Centro</option>
+                    <option value="CoordinacionPropedeutica" selected="@(currentRole == "CoordinacionPropedeutica")">Coordinación Propedéutica</option>
+                    <option value="JefaturaCarrera" selected="@(currentRole == "JefaturaCarrera")">Jefatura de Carrera</option>
+                    <option value="CoordinacionCentros" selected="@(currentRole == "CoordinacionCentros")">Coordinación de Centros</option>
+                    <option value="Subdirector" selected="@(currentRole == "Subdirector")">Subdirector</option>
+                    <option value="Director" selected="@(currentRole == "Director")">Director</option>
+                </select>
+            </div>
+
+            <nav class="sidebar__nav">
+                <div class="sidebar__nav-group-label">Dashboard</div>
+                <a class="sidebar__nav-item is-active" href="/Dashboards/@currentRole">
+                    <svg class="sidebar__nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                    Resumen general
+                </a>
+
+                <div class="sidebar__nav-group-label">Accesos rápidos</div>
+                @RenderSection("SidebarLinks", required: false)
+
+                <div class="sidebar__nav-group-label">General</div>
+                <a class="sidebar__nav-item" href="#">
+                    <svg class="sidebar__nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    Avisos
+                </a>
+                <a class="sidebar__nav-item" href="#">
+                    <svg class="sidebar__nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 17H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-4"/><path d="M9 21l3-3 3 3"/></svg>
+                    Reportes y tableros
+                </a>
+            </nav>
+        </aside>
+
+        <div>
+            <header class="topbar">
+                <div>
+                    <div class="topbar__title">@ViewBag.Title</div>
+                    @if (ViewBag.Subtitle != null)
+                    {
+                        <div class="topbar__subtitle">@ViewBag.Subtitle</div>
+                    }
+                </div>
+                <div class="topbar__user">
+                    <span>Catherine</span>
+                    <div class="topbar__user-avatar">CT</div>
+                </div>
+            </header>
+
+            <main class="content">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="~/js/dashboard.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>
