@@ -1,0 +1,735 @@
+@model PortalPropedeutica.Models.ViewModels.SupervisorDashboardViewModel
+
+@{
+    Layout = "_Layout";
+
+    // Mapea los distintos estados del módulo Supervisor
+    // a las variantes visuales compartidas del sistema.
+    string BadgeStatus(string estatus)
+    {
+        var s = estatus.ToLowerInvariant();
+
+        if (
+            s.Contains("activo") ||
+            s.Contains("confirmado") ||
+            s.Contains("pagado") ||
+            s.Contains("realizada") ||
+            s.Contains("completada") ||
+            s.Contains("aceptado")
+        )
+            return "ok";
+
+        if (
+            s.Contains("pendiente") ||
+            s.Contains("proceso") ||
+            s.Contains("próximo")
+        )
+            return "warning";
+
+        if (
+            s.Contains("rechazado") ||
+            s.Contains("bloqueado") ||
+            s.Contains("vencido") ||
+            s.Contains("cancelado")
+        )
+            return "danger";
+
+        return "neutral";
+    }
+
+    // Determina el estado visual general del panel.
+    string PanelStatus<T>(
+        IEnumerable<T> rows,
+        Func<T, string> estatusSelector
+    ) =>
+        rows.Any(r => BadgeStatus(estatusSelector(r)) == "danger")
+            ? "danger"
+        : rows.Any(r => BadgeStatus(estatusSelector(r)) == "warning")
+            ? "warning"
+        : "ok";
+}
+
+
+@section SidebarLinks {
+    <a class="sidebar__nav-item" href="#seccion-agenda">
+        Agenda
+    </a>
+
+    <a class="sidebar__nav-item" href="#seccion-entrevistas">
+        Entrevistas
+    </a>
+
+    <a class="sidebar__nav-item" href="#seccion-alumnos">
+        Alumnos
+    </a>
+
+    <a class="sidebar__nav-item" href="#seccion-evaluaciones">
+        Evaluaciones
+    </a>
+}
+
+
+<div class="content__header">
+    <h1>Supervisor</h1>
+    <p>Agenda, entrevistas y seguimiento de alumnos asignados</p>
+</div>
+
+
+<!-- =========================================================
+     A. RESUMEN GENERAL
+     ========================================================= -->
+
+<div class="kpi-grid">
+    @foreach (var kpi in Model.Kpis)
+    {
+        @await Html.PartialAsync("_KpiCard", kpi)
+    }
+</div>
+
+
+<!-- =========================================================
+     B. AGENDA
+     ========================================================= -->
+
+<section
+    id="seccion-agenda"
+    class="panel"
+    data-status="@PanelStatus(Model.Agenda, a => a.Estatus)"
+>
+    <div class="panel__header">
+        <div class="panel__title-group">
+            <span class="panel__title">
+                Agenda
+            </span>
+
+            <span class="panel__count">
+                @Model.Agenda.Count
+            </span>
+        </div>
+
+        <svg
+            class="panel__chevron"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+        >
+            <path d="M6 9l6 6 6-6" />
+        </svg>
+    </div>
+
+    <div class="panel__body">
+
+        <div class="panel__actions">
+            <button class="btn btn--primary">
+                + Alta de agenda
+            </button>
+
+            <button class="btn btn--ghost">
+                Marcar disponibilidad
+            </button>
+
+            <button class="btn btn--ghost">
+                Consultar agenda
+            </button>
+        </div>
+
+        <div class="data-table-wrap">
+
+            <div class="data-table-toolbar">
+                <input
+                    type="search"
+                    placeholder="Buscar por alumno, fecha o tipo..."
+                />
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th data-sort>Fecha</th>
+                        <th data-sort>Hora</th>
+                        <th data-sort>Tipo</th>
+                        <th data-sort>Alumno</th>
+                        <th data-sort>Estatus</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var agenda in Model.Agenda)
+                    {
+                        <tr>
+                            <td>@agenda.Fecha</td>
+
+                            <td>@agenda.Hora</td>
+
+                            <td>@agenda.Tipo</td>
+
+                            <td>@agenda.Alumno</td>
+
+                            <td>
+                                @await Html.PartialAsync(
+                                    "_StatusBadge",
+                                    new PortalPropedeutica.Models.ViewModels.StatusBadgeViewModel
+                                    {
+                                        Text = agenda.Estatus,
+                                        Status = BadgeStatus(agenda.Estatus)
+                                    }
+                                )
+                            </td>
+
+                            <td>
+                                <button class="btn btn--ghost">
+                                    Consultar
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div
+                class="data-table-empty"
+                style="display:none;"
+            >
+                Sin resultados para tu búsqueda.
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- =========================================================
+     C. ENTREVISTAS
+     ========================================================= -->
+
+<section
+    id="seccion-entrevistas"
+    class="panel"
+    data-status="@PanelStatus(Model.Entrevistas, e => e.Estatus)"
+>
+    <div class="panel__header">
+        <div class="panel__title-group">
+
+            <span class="panel__title">
+                Entrevistas
+            </span>
+
+            <span class="panel__count">
+                @Model.Entrevistas.Count
+            </span>
+
+        </div>
+
+        <svg
+            class="panel__chevron"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+        >
+            <path d="M6 9l6 6 6-6" />
+        </svg>
+    </div>
+
+    <div class="panel__body">
+
+        <div class="panel__actions">
+            <button class="btn btn--primary">
+                Registrar entrevista
+            </button>
+
+            <button class="btn btn--ghost">
+                Consultar entrevistas
+            </button>
+        </div>
+
+        <div class="data-table-wrap">
+
+            <div class="data-table-toolbar">
+                <input
+                    type="search"
+                    placeholder="Buscar por matrícula o alumno..."
+                />
+            </div>
+
+            <table class="data-table">
+
+                <thead>
+                    <tr>
+                        <th data-sort>Matrícula</th>
+                        <th data-sort>Alumno</th>
+                        <th data-sort>Fecha</th>
+                        <th data-sort>Hora</th>
+                        <th data-sort>Pago</th>
+                        <th data-sort>Estatus</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var entrevista in Model.Entrevistas)
+                    {
+                        var pagoValidado =
+                            entrevista.Pago.Equals(
+                                "Pagado",
+                                StringComparison.OrdinalIgnoreCase
+                            );
+
+                        <tr>
+
+                            <td>
+                                @entrevista.Matricula
+                            </td>
+
+                            <td>
+                                @entrevista.Alumno
+                            </td>
+
+                            <td>
+                                @entrevista.Fecha
+                            </td>
+
+                            <td>
+                                @entrevista.Hora
+                            </td>
+
+                            <td>
+                                @await Html.PartialAsync(
+                                    "_StatusBadge",
+                                    new PortalPropedeutica.Models.ViewModels.StatusBadgeViewModel
+                                    {
+                                        Text = entrevista.Pago,
+                                        Status = BadgeStatus(entrevista.Pago)
+                                    }
+                                )
+                            </td>
+
+                            <td>
+                                @await Html.PartialAsync(
+                                    "_StatusBadge",
+                                    new PortalPropedeutica.Models.ViewModels.StatusBadgeViewModel
+                                    {
+                                        Text = entrevista.Estatus,
+                                        Status = BadgeStatus(entrevista.Estatus)
+                                    }
+                                )
+                            </td>
+
+                            <td>
+
+                                @if (entrevista.Estatus.Equals(
+                                    "Realizada",
+                                    StringComparison.OrdinalIgnoreCase))
+                                {
+                                    <button class="btn btn--ghost">
+                                        Resultado
+                                    </button>
+                                }
+                                else if (pagoValidado)
+                                {
+                                    <button class="btn btn--primary">
+                                        Registrar
+                                    </button>
+
+                                    <button class="btn btn--ghost">
+                                        Resultado
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button
+                                        class="btn btn--ghost"
+                                        disabled
+                                        title="El alumno debe tener el pago de entrevista validado"
+                                    >
+                                        Pago pendiente
+                                    </button>
+                                }
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+            </table>
+
+            <div
+                class="data-table-empty"
+                style="display:none;"
+            >
+                Sin resultados para tu búsqueda.
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =========================================================
+     D. ALUMNOS ASIGNADOS
+     ========================================================= -->
+
+<section
+    id="seccion-alumnos"
+    class="panel"
+    data-status="@PanelStatus(Model.Alumnos, a => a.Estatus)"
+>
+    <div class="panel__header">
+
+        <div class="panel__title-group">
+
+            <span class="panel__title">
+                Alumnos asignados
+            </span>
+
+            <span class="panel__count">
+                @Model.Alumnos.Count
+            </span>
+
+        </div>
+
+        <svg
+            class="panel__chevron"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+        >
+            <path d="M6 9l6 6 6-6" />
+        </svg>
+
+    </div>
+
+
+    <div class="panel__body">
+
+        <div class="data-table-wrap">
+
+            <div class="data-table-toolbar">
+                <input
+                    type="search"
+                    placeholder="Buscar por matrícula, alumno o centro..."
+                />
+            </div>
+
+            <table class="data-table">
+
+                <thead>
+                    <tr>
+                        <th data-sort>Matrícula</th>
+                        <th data-sort>Nombre</th>
+                        <th data-sort>Programa</th>
+                        <th data-sort>Centro</th>
+                        <th data-sort>Etapa</th>
+                        <th data-sort>Estatus</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var alumno in Model.Alumnos)
+                    {
+                        <tr>
+
+                            <td>
+                                @alumno.Matricula
+                            </td>
+
+                            <td>
+                                @alumno.Nombre
+                            </td>
+
+                            <td>
+                                @alumno.Programa
+                            </td>
+
+                            <td>
+                                @alumno.Centro
+                            </td>
+
+                            <td>
+                                @alumno.Etapa
+                            </td>
+
+                            <td>
+                                @await Html.PartialAsync(
+                                    "_StatusBadge",
+                                    new PortalPropedeutica.Models.ViewModels.StatusBadgeViewModel
+                                    {
+                                        Text = alumno.Estatus,
+                                        Status = BadgeStatus(alumno.Estatus)
+                                    }
+                                )
+                            </td>
+
+                            <td>
+                                <button class="btn btn--ghost">
+                                    Perfil
+                                </button>
+
+                                <button class="btn btn--ghost">
+                                    Expediente
+                                </button>
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+            <div
+                class="data-table-empty"
+                style="display:none;"
+            >
+                Sin resultados para tu búsqueda.
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =========================================================
+     E. EVALUACIONES
+     ========================================================= -->
+
+<section
+    id="seccion-evaluaciones"
+    class="panel"
+    data-status="@PanelStatus(Model.Evaluaciones, e => e.Estatus)"
+>
+    <div class="panel__header">
+
+        <div class="panel__title-group">
+
+            <span class="panel__title">
+                Evaluaciones mensuales
+            </span>
+
+            <span class="panel__count">
+                @Model.Evaluaciones.Count
+            </span>
+
+        </div>
+
+        <svg
+            class="panel__chevron"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+        >
+            <path d="M6 9l6 6 6-6" />
+        </svg>
+
+    </div>
+
+
+    <div class="panel__body">
+
+        <div class="panel__actions">
+
+            <button class="btn btn--primary">
+                Evaluación mensual
+            </button>
+
+            <button class="btn btn--ghost">
+                Consultar evaluaciones
+            </button>
+
+        </div>
+
+
+        <div class="data-table-wrap">
+
+            <div class="data-table-toolbar">
+                <input
+                    type="search"
+                    placeholder="Buscar alumno o periodo..."
+                />
+            </div>
+
+            <table class="data-table">
+
+                <thead>
+                    <tr>
+                        <th data-sort>Matrícula</th>
+                        <th data-sort>Alumno</th>
+                        <th data-sort>Periodo</th>
+                        <th data-sort>Última evaluación</th>
+                        <th data-sort>Estatus</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var evaluacion in Model.Evaluaciones)
+                    {
+                        <tr>
+
+                            <td>
+                                @evaluacion.Matricula
+                            </td>
+
+                            <td>
+                                @evaluacion.Alumno
+                            </td>
+
+                            <td>
+                                @evaluacion.Periodo
+                            </td>
+
+                            <td>
+                                @evaluacion.UltimaEvaluacion
+                            </td>
+
+                            <td>
+                                @await Html.PartialAsync(
+                                    "_StatusBadge",
+                                    new PortalPropedeutica.Models.ViewModels.StatusBadgeViewModel
+                                    {
+                                        Text = evaluacion.Estatus,
+                                        Status = BadgeStatus(evaluacion.Estatus)
+                                    }
+                                )
+                            </td>
+
+                            <td>
+
+                                @if (evaluacion.Estatus.Equals(
+                                    "Pendiente",
+                                    StringComparison.OrdinalIgnoreCase))
+                                {
+                                    <button class="btn btn--primary">
+                                        Evaluar
+                                    </button>
+                                }
+
+                                <button class="btn btn--ghost">
+                                    Consultar
+                                </button>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+            <div
+                class="data-table-empty"
+                style="display:none;"
+            >
+                Sin resultados para tu búsqueda.
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =========================================================
+     F. REPORTES Y AVISOS
+     ========================================================= -->
+
+<section
+    id="seccion-avisos"
+    class="panel"
+    data-status="ok"
+>
+    <div class="panel__header">
+
+        <div class="panel__title-group">
+
+            <span class="panel__title">
+                Reportes y Avisos
+            </span>
+
+            <span class="panel__count">
+                @Model.Avisos.Count
+            </span>
+
+        </div>
+
+        <svg
+            class="panel__chevron"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+        >
+            <path d="M6 9l6 6 6-6" />
+        </svg>
+
+    </div>
+
+
+    <div class="panel__body">
+
+        <div class="panel__actions">
+
+            <button class="btn btn--primary">
+                Generar reporte
+            </button>
+
+            <button class="btn btn--ghost">
+                Consultar avisos
+            </button>
+
+        </div>
+
+
+        <div class="data-table-wrap">
+
+            <table class="data-table">
+
+                <thead>
+                    <tr>
+                        <th data-sort>Título</th>
+                        <th data-sort>Fecha</th>
+                        <th data-sort>Alcance</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var aviso in Model.Avisos)
+                    {
+                        <tr>
+
+                            <td>
+                                @aviso.Titulo
+                            </td>
+
+                            <td>
+                                @aviso.Fecha
+                            </td>
+
+                            <td>
+                                @aviso.Alcance
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+</section>
