@@ -1,0 +1,98 @@
+@model PortalPropedeutica.Models.ViewModels.MaestroDashboardViewModel
+@{
+    Layout = "_Layout";
+
+    // Mapea el texto de estatus que viene del mock/BD a la variante visual del badge.
+    // Practicantes: copien esta función tal cual en su propio dashboard y ajusten
+    // solo el diccionario de palabras clave a los estatus de su rol.
+    string BadgeStatus(string estatus)
+    {
+        var s = estatus.ToLowerInvariant();
+        if (s.Contains("activo") || s.Contains("vigente") || s.Contains("aceptado") || s.Contains("resuelta") || s.Contains("en curso"))
+            return "ok";
+        if (s.Contains("pendiente") || s.Contains("proceso") || s.Contains("próximo") || s.Contains("solicitado"))
+            return "warning";
+        if (s.Contains("bloqueado") || s.Contains("rechazado") || s.Contains("lleno"))
+            return "danger";
+        return "neutral";
+    }
+
+    // Estatus del panel completo (para el riel de color del encabezado):
+    // si hay algo en estado "danger" dentro de la sección, el panel se marca en rojo.
+    string PanelStatus<T>(IEnumerable<T> rows, Func<T, string> estatusSelector) =>
+        rows.Any(r => BadgeStatus(estatusSelector(r)) == "danger") ? "danger"
+        : rows.Any(r => BadgeStatus(estatusSelector(r)) == "warning") ? "warning"
+        : "ok";
+}
+
+@section SidebarLinks {
+    <a class="sidebar__nav-item" href="#seccion-alumnos">Alumnos</a>
+}
+
+<div class="content__header">
+    <h1>Maestro</h1>
+    <p>Resumen general de alumnado</p>
+</div>
+
+
+@if (TempData["MensajeSuccess"] != null)
+{
+    <div class="alert alert--success">
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+        <span>@TempData["MensajeSuccess"]</span>
+    </div>
+}
+
+<!-- D. Gestión de Alumnos -->
+<section id="seccion-alumnos" class="panel" data-status="@PanelStatus(Model.Alumnos, a => a.Estatus)">
+    <div class="panel__header">
+        <div class="panel__title-group">
+            <span class="panel__title">Gestión de Alumnos</span>
+            <span class="panel__count">@Model.Alumnos.Count</span>
+        </div>
+        <svg class="panel__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="panel__body">
+        <div class="data-table-wrap">
+            <div class="data-table-toolbar">
+                <input type="search" placeholder="Buscar por matrícula o nombre..." />
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th data-sort>Matrícula</th>
+                        <th data-sort>Nombre</th>
+                        <th data-sort>Programa</th>
+                        <th data-sort>Centro</th>
+                        <th data-sort>Estatus</th>
+                        <th>Calificaciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var a in Model.Alumnos)
+                    {
+                        <tr>
+                            <td>@a.Matricula</td>
+                            <td>@a.Nombre</td>
+                            <td>@a.Programa</td>
+                            <td>@a.Centro</td>
+                            <td>@await Html.PartialAsync("_StatusBadge", new PortalPropedeutica.Models.ViewModels.StatusBadgeViewModel { Text = a.Estatus, Status = BadgeStatus(a.Estatus) })</td>
+                            <td>
+                                <form asp-controller="Maestro" asp-action="GuardarCalificacion" method="post">
+                                    <input type="hidden" name="matricula" value="@a.Matricula" />
+                                    <input type="number" name="calificacion" value="@a.Calificacion" step="0.1" min="0" max="100" placeholder="Cal."/>
+                                    <button type="submit" class="btn btn--primary" style="padding: 4px 10px;">Guardar</button>
+                                    <a href="/Maestro/Expediente/@a.Matricula" class="btn btn--ghost" style="padding: 4px 10px;">Expediente</a>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <div class="data-table-empty" style="display:none;">Sin resultados para tu búsqueda.</div>
+        </div>
+    </div>
+</section>

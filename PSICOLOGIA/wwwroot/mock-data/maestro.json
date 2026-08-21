@@ -1,0 +1,28 @@
+{
+  "alumnos": [
+    {
+      "Matricula": "1856421",
+      "Nombre": "Diana G\u00F3mez",
+      "Programa": "Psicolog\u00EDa Cl\u00EDnica",
+      "Centro": "Centro Norte",
+      "Estatus": "Activo",
+      "Calificacion": 25
+    },
+    {
+      "Matricula": "1874402",
+      "Nombre": "Ricardo Pe\u00F1a",
+      "Programa": "Psicolog\u00EDa Educativa",
+      "Centro": "Sin asignar",
+      "Estatus": "Cambio de centro solicitado",
+      "Calificacion": 25
+    },
+    {
+      "Matricula": "1861190",
+      "Nombre": "Sof\u00EDa Cant\u00FA",
+      "Programa": "Psicolog\u00EDa Cl\u00EDnica",
+      "Centro": "Centro Sur",
+      "Estatus": "Bloqueado",
+      "Calificacion": 30
+    }
+  ]
+}
