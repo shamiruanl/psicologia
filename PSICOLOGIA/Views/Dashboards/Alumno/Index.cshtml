@@ -1,0 +1,231 @@
+@model PortalPropedeutica.Models.ViewModels.AlumnoDashboardViewModel
+@{
+    Layout = "_Layout";
+
+    string BadgeStatus(string estatus)
+    {
+        if (string.IsNullOrEmpty(estatus)) return "neutral";
+        var s = estatus.ToLowerInvariant();
+        if (s.Contains("activo") || s.Contains("vigente") || s.Contains("aceptado") || s.Contains("resuelta") || s.Contains("completado") || s.Contains("aprobado") || s.Contains("pagado") || s.Contains("evaluado"))
+            return "ok"; 
+        if (s.Contains("pendiente") || s.Contains("proceso") || s.Contains("próximo") || s.Contains("solicitado") || s.Contains("agendada") || s.Contains("revisión"))
+            return "warning"; 
+        if (s.Contains("bloqueado") || s.Contains("rechazado") || s.Contains("lleno") || s.Contains("faltante") || s.Contains("cancelada"))
+            return "danger"; 
+        return "neutral"; 
+    }
+}
+
+@section SidebarLinks {
+    <a class="sidebar__nav-item" href="#seccion-perfil">Mi Perfil y Pre-Registro</a>
+    <a class="sidebar__nav-item" href="#seccion-entrevistas">Entrevistas y Centro</a>
+    <a class="sidebar__nav-item" href="#seccion-expediente">Mi Expediente</a>
+    <a class="sidebar__nav-item" href="#seccion-evaluacion">Calificar Plaza</a>
+    <a class="sidebar__nav-item" href="#seccion-incidencias">Incidencias</a>
+}
+
+<div class="content__header">
+    <h1>@ViewBag.Title</h1>
+    <p>@ViewBag.Subtitle</p>
+</div>
+
+<!-- A. Resumen (KPIs) -->
+<div class="kpi-grid">
+    @foreach (var kpi in Model.Kpis)
+    {
+        <div class="kpi-card" style="background: #fff; padding: 20px; border-radius: 8px; border: 1px solid #ddd; text-align: center;">
+            <div class="kpi-card__title">@kpi.Titulo</div>
+            <div class="kpi-card__value" style="font-size: 24px; font-weight: bold; color: #0d6efd;">@kpi.Valor</div>
+        </div>
+    }
+</div>
+
+<!-- B. Mi Perfil y Pre-Registro -->
+<section id="seccion-perfil" class="panel">
+    <div class="panel__header">
+        <span class="panel__title">Mi Perfil y Pre-Registro</span>
+    </div>
+    <div class="panel__body">
+        <div class="panel__actions">
+            <button class="btn btn--primary">Completar Pre-Registro</button>
+            <button class="btn btn--ghost">Actualizar Perfil</button>
+            <button class="btn btn--ghost">Confirmar Academia</button> 
+        </div>
+        <div class="data-table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Datos Académicos</th>
+                        <th>Academia Confirmada</th>
+                        <th>Semestre</th>
+                        <th>Estatus de Pago</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>@Model.Perfil.DatosCompletos</td>
+                        <td>@Model.Perfil.Academia</td>
+                        <td>@Model.Perfil.Semestre</td>
+                        <td>
+                            @await Html.PartialAsync("_StatusBadge", new PortalPropedeutica.Models.ViewModels.StatusBadgeViewModel { Text = Model.Perfil.EstatusPago, Status = BadgeStatus(Model.Perfil.EstatusPago) })
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- C. Entrevistas y Centro -->
+<section id="seccion-entrevistas" class="panel">
+    <div class="panel__header">
+        <span class="panel__title">Entrevistas y Selección de Centro (@Model.Entrevistas.Count)</span>
+    </div>
+    <div class="panel__body">
+        <div class="panel__actions">
+            <button class="btn btn--primary">Agendar Entrevista (Fac)</button>
+            <button class="btn btn--primary">Elección de Centro</button>
+            <button class="btn btn--ghost">Agendar Entrevista Centro</button>
+        </div>
+        <div class="data-table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Fase</th>
+                        <th>Centro / Lugar</th>
+                        <th>Fecha y Hora</th>
+                        <th>Estatus</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var e in Model.Entrevistas)
+                    {
+                        <tr>
+                            <td>@e.Fase</td>
+                            <td>@e.Lugar</td>
+                            <td>@e.FechaHora</td>
+                            <td>
+                                @await Html.PartialAsync("_StatusBadge", new PortalPropedeutica.Models.ViewModels.StatusBadgeViewModel { Text = e.Estatus, Status = BadgeStatus(e.Estatus) })
+                            </td>
+                            <td><button class="btn btn--ghost">Reagendar</button></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- D. Mi Expediente -->
+<section id="seccion-expediente" class="panel">
+    <div class="panel__header">
+        <span class="panel__title">Mi Expediente y Documentación (@Model.Documentos.Count)</span>
+    </div>
+    <div class="panel__body">
+        <div class="panel__actions">
+            <button class="btn btn--primary">Subir Documento</button>
+            <button class="btn btn--ghost">Consulta Expediente</button>
+        </div>
+        <div class="data-table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Tipo de Documento</th>
+                        <th>Fecha de Carga</th>
+                        <th>Validación</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var d in Model.Documentos)
+                    {
+                        <tr>
+                            <td>@d.NombreDocumento</td>
+                            <td>@d.FechaCarga</td>
+                            <td>
+                                @await Html.PartialAsync("_StatusBadge", new PortalPropedeutica.Models.ViewModels.StatusBadgeViewModel { Text = d.Estatus, Status = BadgeStatus(d.Estatus) })
+                            </td>
+                            <td><button class="btn btn--ghost">Ver / Reemplazar</button></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- E. Calificar Plaza -->
+<section id="seccion-evaluacion" class="panel">
+    <div class="panel__header">
+        <span class="panel__title">Calificar Plaza (Centro de Prácticas)</span>
+    </div>
+    <div class="panel__body">
+        <div class="panel__actions">
+            <!-- Botón principal para abrir el modal o formulario de evaluación -->
+            <button class="btn btn--primary">Evaluar mi plaza actual</button>
+        </div>
+        <div class="data-table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Centro Asignado</th>
+                        <th>Periodo</th>
+                        <th>Estatus de Evaluación</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Fila de ejemplo estática para que se visualice la tabla -->
+                    <tr>
+                        <td>Hospital San José</td>
+                        <td>Octubre 2026 - Febrero 2027</td>
+                        <td>
+                            @await Html.PartialAsync("_StatusBadge", new PortalPropedeutica.Models.ViewModels.StatusBadgeViewModel { Text = "Pendiente", Status = BadgeStatus("Pendiente") })
+                        </td>
+                        <td><button class="btn btn--ghost">Comenzar Evaluación</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- F. Incidencias -->
+<section id="seccion-incidencias" class="panel">
+    <div class="panel__header">
+        <span class="panel__title">Mis Incidencias (@Model.Incidencias.Count)</span>
+    </div>
+    <div class="panel__body">
+        <div class="panel__actions">
+             <button class="btn btn--primary">Reportar Incidencia</button>
+        </div>
+        <div class="data-table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Folio</th>
+                        <th>Tipo / Asunto</th>
+                        <th>Fecha</th>
+                        <th>Estatus</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var i in Model.Incidencias)
+                    {
+                        <tr>
+                            <td>@i.Folio</td>
+                            <td>@i.Tipo</td>
+                            <td>@i.Fecha</td>
+                            <td>
+                                @await Html.PartialAsync("_StatusBadge", new PortalPropedeutica.Models.ViewModels.StatusBadgeViewModel { Text = i.Estatus, Status = BadgeStatus(i.Estatus) })
+                            </td>
+                            <td><button class="btn btn--ghost">Seguimiento</button></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
