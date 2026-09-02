@@ -1,0 +1,106 @@
+@* Ojo: Aquí tendrías que poner el ViewModel que vayas a usar para el Alta, por ahora pondré uno genérico *@
+@* @model PortalPropedeutica.Models.ViewModels.CentroViewModel *@
+@{
+    Layout = "_Layout"; // Mantenemos el layout original
+}
+
+@section SidebarLinks {
+    <a class="sidebar__nav-item" href="#seccion-alta">Alta de Centro</a>
+    <a class="sidebar__nav-item" href="#seccion-consulta">Consulta de Centro</a>
+}
+
+<div class="content__header">
+    <h1>Coordinación de Centros</h1>
+    <p>Formulario para el registro de nuevos centros de prácticas profesionales</p>
+</div>
+
+<section id="seccion-alta" class="panel" data-status="ok">
+    <div class="panel__header">
+        <div class="panel__title-group">
+            <span class="panel__title">Información del Nuevo Centro</span>
+        </div>
+    </div>
+    
+    <div class="panel__body">
+        <!-- Inicio del formulario -->
+        <form asp-action="Alta" asp-controller="Centros" method="post" style="display: flex; flex-direction: column; gap: 1.5rem;">
+            
+            <!-- 1. Datos Generales -->
+            <fieldset style="border: 1px solid #ccc; padding: 1rem; border-radius: 8px;">
+                <legend style="font-weight: bold;">Datos Generales e Identidad</legend>
+                
+                <div style="margin-bottom: 1rem;">
+                    <label for="nombreComercial">Nombre Comercial:</label>
+                    <input type="text" id="nombreComercial" name="NombreComercial" required style="width: 100%; padding: 0.5rem;" />
+                </div>
+
+                <div style="margin-bottom: 1rem;">
+                    <label for="razonSocial">Razón Social:</label>
+                    <input type="text" id="razonSocial" name="RazonSocial" required style="width: 100%; padding: 0.5rem;" />
+                </div>
+
+                <div style="margin-bottom: 1rem;">
+                    <label for="rfc">RFC:</label>
+                    <input type="text" id="rfc" name="RFC" required style="width: 100%; padding: 0.5rem;" />
+                </div>
+
+                <div style="margin-bottom: 1rem;">
+                    <label for="sector">Sector:</label>
+                    <select id="sector" name="Sector" required style="width: 100%; padding: 0.5rem;">
+                        <option value="">-- Selecciona un sector --</option>
+                        <option value="Publico">Público</option>
+                        <option value="Privado">Privado</option>
+                        <option value="AsociacionCivil">Asociación Civil</option>
+                    </select>
+                </div>
+            </fieldset>
+
+            <!-- 2. Ubicación -->
+            <fieldset style="border: 1px solid #ccc; padding: 1rem; border-radius: 8px;">
+                <legend style="font-weight: bold;">Ubicación</legend>
+                
+                <div style="margin-bottom: 1rem;">
+                    <label for="calleNumero">Calle y Número:</label>
+                    <input type="text" id="calleNumero" name="CalleNumero" required style="width: 100%; padding: 0.5rem;" />
+                </div>
+
+                <div style="margin-bottom: 1rem;">
+                    <label for="colonia">Colonia:</label>
+                    <input type="text" id="colonia" name="Colonia" required style="width: 100%; padding: 0.5rem;" />
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                    <div style="flex: 1;">
+                        <label for="municipio">Municipio:</label>
+                        <input type="text" id="municipio" name="Municipio" required style="width: 100%; padding: 0.5rem;" />
+                    </div>
+                    <div style="flex: 1;">
+                        <label for="estado">Estado:</label>
+                        <input type="text" id="estado" name="Estado" required style="width: 100%; padding: 0.5rem;" />
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- 3. Contacto -->
+            <fieldset style="border: 1px solid #ccc; padding: 1rem; border-radius: 8px;">
+                <legend style="font-weight: bold;">Datos de Contacto</legend>
+                
+                <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                    <div style="flex: 1;">
+                        <label for="correo">Correo Electrónico:</label>
+                        <input type="email" id="correo" name="Correo" required style="width: 100%; padding: 0.5rem;" />
+                    </div>
+                    <div style="flex: 1;">
+                        <label for="telefono">Teléfono:</label>
+                        <input type="tel" id="telefono" name="Telefono" required style="width: 100%; padding: 0.5rem;" />
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Acciones -->
+            <div class="panel__actions" style="justify-content: flex-end; margin-top: 1rem;">
+                <button type="submit" class="btn btn--primary">Guardar Centro</button>
+            </div>
+        </form>
+    </div>
+</section>
