@@ -1,6 +1,9 @@
+using PortalPropedeutica.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<IMaestroDataService, MaestroMockDataService>();
 
 // Sesión en memoria — suficiente para el login "front-mock". Al integrar M01
 // real, evaluar si conviene migrar a cookie authentication (AddAuthentication
